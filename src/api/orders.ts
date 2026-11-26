@@ -1,0 +1,2 @@
+import {api} from './client'; import type {Named,Order} from '../types';
+export const ordersApi={list:async()=> (await api.get<Order[]>('/v1/orders')).data, get:async(id:number)=>(await api.get<Order>(`/v1/orders/${id}`)).data, create:async(o:Partial<Order>)=>(await api.post<Order>('/v1/orders',o)).data, update:async(id:number,o:Partial<Order>)=>(await api.put<Order>(`/v1/orders/${id}`,o)).data, paymentMethods:async()=>(await api.get<Named[]>('/v1/paymentmethods')).data, shippers:async()=>(await api.get<Named[]>('/v1/shippers')).data};
